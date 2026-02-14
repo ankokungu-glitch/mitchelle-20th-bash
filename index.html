@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitchelle Turns 20 💜</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#d8b4fe,#fbcfe8,#c084fc);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#1e0033,#4b0082);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:1000;
+}
+
+#passwordScreen h1{
+font-size:28px;
+margin-bottom:20px;
+animation:fadeIn 3s ease-in-out infinite alternate;
+}
+
+#passwordInput{
+padding:12px;
+border-radius:30px;
+border:none;
+width:250px;
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:#c084fc;
+color:white;
+margin-top:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#a855f7;
+}
+
+#error{
+margin-top:10px;
+color:pink;
+}
+
+/* CINEMATIC WELCOME */
+#welcome{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+animation:fadeIn 2s ease-in-out;
+z-index:999;
+}
+
+#welcome h1{
+font-size:30px;
+animation:glow 2s infinite alternate;
+}
+
+/* HOME */
+#home{
+display:none;
+padding:20px;
+text-align:center;
+}
+
+.templates{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+padding:30px;
+border-radius:20px;
+width:220px;
+cursor:pointer;
+transition:0.4s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #fff;
+}
+
+/* CALENDAR */
+.calendar{
+margin-top:40px;
+background:rgba(255,255,255,0.2);
+padding:20px;
+border-radius:20px;
+display:inline-block;
+}
+
+.calendar h2{
+margin-bottom:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(7,40px);
+gap:5px;
+justify-content:center;
+}
+
+.day{
+padding:10px;
+background:rgba(255,255,255,0.3);
+border-radius:8px;
+}
+
+.special{
+background:#a855f7;
+animation:glow 1.5s infinite alternate;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.modal-content{
+background:linear-gradient(135deg,#c084fc,#fbcfe8);
+padding:20px;
+border-radius:20px;
+max-width:600px;
+width:100%;
+color:#4b0082;
+text-align:center;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+font-size:20px;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+margin-top:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+/* MESSAGE */
+.message{
+font-family:'Dancing Script',cursive;
+font-size:22px;
+font-style:italic;
+}
+
+/* Animations */
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px #fff;}
+to{text-shadow:0 0 20px #fbcfe8;}
+}
+
+/* Responsive */
+@media(max-width:600px){
+.card{
+width:90%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="passwordScreen">
+<h1>A Special Surprise Awaits You 💜</h1>
+<input type="password" id="passwordInput" placeholder="Enter Secret Password">
+<button onclick="checkPassword()">Unlock</button>
+<div id="error"></div>
+</div>
+
+<!-- CINEMATIC WELCOME -->
+<div id="welcome">
+<h1>Welcome Beautiful Mitchelle ✨<br>Your 20th Chapter Begins Here 💜</h1>
+</div>
+
+<!-- HOME -->
+<div id="home">
+<h1>Happy 20th Birthday Mitchelle Mapenzi 💜</h1>
+
+<div class="templates">
+<div class="card" onclick="openModal('moments')">💖 Mapenzi's Moments</div>
+<div class="card" onclick="openModal('music')">🎵 Music For You</div>
+<div class="card" onclick="openModal('message')">💌 My Message</div>
+</div>
+
+<div class="calendar">
+<h2>The Day An Angel Turned 20 💜</h2>
+<h3>February 2026</h3>
+<div class="grid">
+<div></div><div></div><div></div><div></div><div></div><div>1</div><div>2</div>
+<div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div>
+<div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div>
+<div>17</div><div>18</div><div>19</div><div>20</div>
+<div class="day special">21💖</div>
+<div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+</div>
+</div>
+</div>
+
+<!-- MODALS -->
+
+<div class="modal" id="moments">
+<div class="modal-content">
+<span class="close" onclick="closeModal('moments')">X</span>
+<h2>Mapenzi's Beautiful Moments 💜</h2>
+<div class="gallery">
+<img src="mitchelle.jpg">
+</div>
+<p style="margin-top:15px;">(Enjoy the memories 💜)</p>
+</div>
+</div>
+
+<div class="modal" id="music">
+<div class="modal-content">
+<span class="close" onclick="closeModal('music')">X</span>
+<h2>This Song should remind you, you are the finest!😊🎶</h2>
+ <iframe width="723" height="510" src="https://www.youtube.com/embed/ty2advRiWJM?list=RD3P6BWx5dXlU" title="P Square - No One Like You [Official Video]" 
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p style="margin-top:15px;">Remember no one like you girl 💜</p>
+</div>
+</div>
+
+<div class="modal" id="message">
+<div class="modal-content">
+<span class="close" onclick="closeModal('message')">X</span>
+<div class="message">
+ You kimtu 💜😂,<br><br>
+      Happy 20th Birthday, heri ya kuzaliwa Mitchelle... 💜  
+      Najua hukuwa una expect this😂but anyways the rest aside leo ni siku yako  
+      and I'm happy for you having make it this far despite challenges za life kila siku  
+      na i like how umeikeep it real na umeprove that no matter what shit happens you still 
+      stay strong, confident and courageous that's why you're celebrated today girl!  
+      So as you step into your twenties, may your dreams grow bigger,  
+      your confidence shine brighter, and your happiness multiply endlessly.  
+      May your 20s be filled with success, laughter, adventure and endless happiness.
+      
+      You deserve love that feels magical, joy that feels endless,  
+      and memories that sparkle forever. 
+      Keep shining and never stop being amazing.<br><br>
+      Happy 20th Birthday Queen 💜<br><br>
+      From Kung'u✌️
+</div>
+</div>
+</div>
+
+<script>
+function checkPassword(){
+let input=document.getElementById("passwordInput").value;
+if(input==="happy to be 20"){
+document.getElementById("passwordScreen").style.display="none";
+document.getElementById("welcome").style.display="flex";
+setTimeout(()=>{
+document.getElementById("welcome").style.display="none";
+document.getElementById("home").style.display="block";
+},4000);
+}else{
+document.getElementById("error").innerText="Oops… Try Again My Love 💕";
+}
+}
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>
